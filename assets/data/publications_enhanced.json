@@ -50,12 +50,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.17425016942923355,
-          "y": 0.23122087332253244
+          "x": -0.17991679550666415,
+          "y": 0.15672551015919262
         },
         "umap": {
-          "x": 0.21609096229076385,
-          "y": 17.772716522216797
+          "x": 6.334251880645752,
+          "y": 1.0267704725265503
         }
       }
     },
@@ -113,12 +113,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.2244832019014943,
-          "y": -0.11361004140967235
+          "x": -0.20335828017986013,
+          "y": -0.1490751512205529
         },
         "umap": {
-          "x": 2.3867149353027344,
-          "y": 17.6187744140625
+          "x": 3.3570950031280518,
+          "y": 1.9486215114593506
         }
       }
     },
@@ -164,16 +164,16 @@
       },
       "ai_results": {
         "summary": "Adapt depth prediction CNNs to new domains unsupervisedly using classical stereo algorithms and a novel confidence-guided loss function.",
-        "category": "Depth Estimation"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.37703264597885794,
-          "y": 0.11229719497609404
+          "x": 0.3779771736042226,
+          "y": 0.10081879391603955
         },
         "umap": {
-          "x": 1.391366958618164,
-          "y": 14.00728988647461
+          "x": 4.365262508392334,
+          "y": -1.9690287113189697
         }
       }
     },
@@ -243,12 +243,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.1015275698118631,
-          "y": 0.17661716228819047
+          "x": -0.10974425452400312,
+          "y": 0.12171754025229138
         },
         "umap": {
-          "x": 0.5978406667709351,
-          "y": 16.785659790039062
+          "x": 5.599609851837158,
+          "y": 0.8237360715866089
         }
       }
     },
@@ -290,16 +290,16 @@
       },
       "ai_results": {
         "summary": "BNE leverages batch normalization statistics to map unknown domains into a latent space for robust, distance-weighted ensemble classification.",
-        "category": "Domain Adaptation"
+        "category": "Transfer & Domain Adaptation"
       },
       "map_coords": {
         "pca": {
-          "x": 0.06566320893192722,
-          "y": 0.16377948236885362
+          "x": 0.0677289010749117,
+          "y": 0.0837086091787643
         },
         "umap": {
-          "x": 0.4872159957885742,
-          "y": 15.01667308807373
+          "x": 5.522181987762451,
+          "y": -1.6911882162094116
         }
       }
     },
@@ -352,12 +352,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": 0.015504736345566525,
-          "y": 0.18496696135088384
+          "x": 0.014730222926327832,
+          "y": 0.11110616481000081
         },
         "umap": {
-          "x": 0.20847949385643005,
-          "y": 15.645955085754395
+          "x": 5.8051934242248535,
+          "y": -0.8314244747161865
         }
       }
     },
@@ -403,12 +403,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": 0.08845381073313502,
-          "y": -0.18064425685641022
+          "x": 0.11479891131306676,
+          "y": -0.17992291286846188
         },
         "umap": {
-          "x": 2.7511794567108154,
-          "y": 15.918062210083008
+          "x": 3.411644458770752,
+          "y": -0.2997349798679352
         }
       }
     },
@@ -462,12 +462,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.08159934399148357,
-          "y": -0.28585284766105906
+          "x": -0.04759635406202796,
+          "y": -0.26678625846040327
         },
         "umap": {
-          "x": 3.6342380046844482,
-          "y": 16.548612594604492
+          "x": 2.351524829864502,
+          "y": 0.6093854308128357
         }
       }
     },
@@ -525,12 +525,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.15886940748334968,
-          "y": 0.13656897067279417
+          "x": -0.15732276233430928,
+          "y": 0.07068795954657682
         },
         "umap": {
-          "x": 0.06698088347911835,
-          "y": 16.917829513549805
+          "x": 5.727919101715088,
+          "y": 1.5827674865722656
         }
       }
     },
@@ -592,12 +592,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.0014603551610376073,
-          "y": -0.18355427648248637
+          "x": 0.025836185519760933,
+          "y": -0.1976994365500863
         },
         "umap": {
-          "x": 2.600599527359009,
-          "y": 16.729736328125
+          "x": 3.3702712059020996,
+          "y": 0.42543649673461914
         }
       }
     },
@@ -642,16 +642,16 @@
       },
       "ai_results": {
         "summary": "AT/DT: Boosting vision performance by transferring knowledge across both tasks and domains to overcome limited data supervision.",
-        "category": "Transfer Learning"
+        "category": "Transfer & Domain Adaptation"
       },
       "map_coords": {
         "pca": {
-          "x": 0.060814006459255,
-          "y": 0.21999882306909843
+          "x": 0.0671131389348308,
+          "y": 0.11287994284174906
         },
         "umap": {
-          "x": 0.512179970741272,
-          "y": 15.372666358947754
+          "x": 5.524749755859375,
+          "y": -1.087464690208435
         }
       }
     },
@@ -701,16 +701,16 @@
       },
       "ai_results": {
         "summary": "The first real-time self-adaptive deep stereo system, enabling continuous online adaptation to any environment using MADNet and MAD.",
-        "category": "Depth Estimation"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.35912878358349837,
-          "y": 0.04043750940227974
+          "x": 0.3554460886044719,
+          "y": 0.07795406045958687
         },
         "umap": {
-          "x": 2.1490046977996826,
-          "y": 13.80221939086914
+          "x": 3.771399974822998,
+          "y": -2.1971960067749023
         }
       }
     },
@@ -759,16 +759,16 @@
       },
       "ai_results": {
         "summary": "A deep learning framework to identify stable and repeatable 3D keypoints for robust point cloud matching and registration.",
-        "category": "3D Vision"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.16739288208391143,
-          "y": -0.08613721837053395
+          "x": 0.17780587423348776,
+          "y": -0.047852344321157085
         },
         "umap": {
-          "x": 2.975539445877075,
-          "y": 14.527962684631348
+          "x": 2.8744254112243652,
+          "y": -1.216050386428833
         }
       }
     },
@@ -934,12 +934,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.15031396664956279,
-          "y": 0.29280165672421704
+          "x": -0.19391066229761267,
+          "y": 0.33457726921273423
         },
         "umap": {
-          "x": -0.17032112181186676,
-          "y": 18.04133415222168
+          "x": 6.893982887268066,
+          "y": 0.6545878052711487
         }
       }
     },
@@ -997,12 +997,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.22705143851662307,
-          "y": 0.08708090817819594
+          "x": -0.22427781362364618,
+          "y": 0.0404937567031008
         },
         "umap": {
-          "x": 1.243177056312561,
-          "y": 17.266597747802734
+          "x": 5.45060396194458,
+          "y": 1.3635659217834473
         }
       }
     },
@@ -1056,12 +1056,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.15812367911402134,
-          "y": 0.19393290636644142
+          "x": -0.1861263607245584,
+          "y": 0.22066542979170115
         },
         "umap": {
-          "x": 0.7762147188186646,
-          "y": 18.219812393188477
+          "x": 7.285903453826904,
+          "y": 0.9866158962249756
         }
       }
     },
@@ -1115,12 +1115,41 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.24783526392242364,
-          "y": -0.06822061258852648
+          "x": -0.2274149411920883,
+          "y": -0.12175555245129795
         },
         "umap": {
-          "x": 2.0272579193115234,
-          "y": 17.90251922607422
+          "x": 3.261145830154419,
+          "y": 1.6354206800460815
+        }
+      }
+    },
+    {
+      "title": "Codec-guided Selection Cheaply Removes Redundant Frames for Video LMMs",
+      "authors": "Luca Zanella, Muhammad Ferjad Naeem, Yongqin Xian, Elisa Ricci, Massimiliano Mancini, Federico Tombari, Alessio Tonioni",
+      "collection": "publications",
+      "permalink": "/publication/codec-guided-selection-cheaply-removes-redundant-frames-for-video-lmms",
+      "excerpt": "For temporal reasoning over videos, Large Multimodal Models (LMMs) commonly rely on dense sampling at a fixed frame rate. Consecutive frames are often...",
+      "date": "2026-12-22",
+      "venue": "ArXiv",
+      "paperurl": "https://arxiv.org/pdf/2611.36681.pdf",
+      "citation": "Luca Zanella, Muhammad Ferjad Naeem, Yongqin Xian, Elisa Ricci, Massimiliano Mancini, Federico Tombari, **Alessio Tonioni**. \"Codec-guided Selection Cheaply Removes Redundant Frames for Video LMMs.\" ArXiv, 2026.",
+      "pubtype": "review",
+      "local_file": "_publications/2026-codec-guided-selection-cheaply-removes-redundant-frames-for-video-lmms.md",
+      "abstract": "For temporal reasoning over videos, Large Multimodal Models (LMMs) commonly rely on dense sampling at a fixed frame rate. Consecutive frames are often nearly identical, yet each sampled frame adds visual tokens that the LMM must encode and attend to. While embedding-based selectors drop these redundant frames, they must first process every candidate frame with a vision backbone, reducing or even undoing the time saved in the LMM. In this work, we posit that selection should take place before the LMM or any other model processes the video, i.e., at decoding time. We propose CodecSelect, a training-free method that exploits, during decoding, two signals already stored in the compressed bitstream: residual energy and intra-block ratio. Used as proxies for visual novelty, they mark the changes the encoder already found, so CodecSelect keeps more frames where the content changes and fewer where it is static. This costs under 1.5% of the total time per query. Across four LMMs and three temporal reasoning benchmarks, CodecSelect matches the accuracy of dense sampling while keeping 64% of the frames and reducing latency per query by 36%. On two long-video benchmarks, where embedding-based selectors are slower than dense sampling, it answers 14 to 16% faster with comparable accuracy.",
+      "pdf_path": "_pdf_cache/codec-guided-selection-cheaply-removes-redundant-frames-for-video-lmms.pdf",
+      "ai_results": {
+        "summary": "CodecSelect leverages video codec signals during decoding to drop redundant frames with near-zero overhead, cutting Video LMM latency by 36%.",
+        "category": "Vision-Language Models"
+      },
+      "map_coords": {
+        "pca": {
+          "x": -0.11648336988066321,
+          "y": 0.16152386683820433
+        },
+        "umap": {
+          "x": 6.791388988494873,
+          "y": 1.036888599395752
         }
       }
     },
@@ -1162,16 +1191,16 @@
       },
       "ai_results": {
         "summary": "Scalable grocery recognition via class-agnostic detection and learned image embeddings for efficient similarity search on store shelves.",
-        "category": "Object Recognition"
+        "category": "Visual Recognition"
       },
       "map_coords": {
         "pca": {
-          "x": 0.049477695214952364,
-          "y": 0.05201443475963363
+          "x": 0.04920510232178742,
+          "y": 0.05481005520186598
         },
         "umap": {
-          "x": 1.814945101737976,
-          "y": 15.286760330200195
+          "x": 4.409877777099609,
+          "y": -1.0035769939422607
         }
       }
     },
@@ -1213,16 +1242,16 @@
       },
       "ai_results": {
         "summary": "Bridging the synthetic-to-real gap for semantic segmentation using a GAN with semantic constraints to improve performance by over 16% mIoU.",
-        "category": "Domain Adaptation"
+        "category": "Transfer & Domain Adaptation"
       },
       "map_coords": {
         "pca": {
-          "x": 0.0998482314350641,
-          "y": -0.10950196270166078
+          "x": 0.11675600364559698,
+          "y": -0.1144231592535545
         },
         "umap": {
-          "x": 1.9483755826950073,
-          "y": 15.927865982055664
+          "x": 4.1174139976501465,
+          "y": -0.2562567889690399
         }
       }
     },
@@ -1275,16 +1304,16 @@
       },
       "ai_results": {
         "summary": "Mastering cross-domain task transfer by mapping deep features with novel alignment and auxiliary edge detection for label-free vision tasks.",
-        "category": "Transfer Learning"
+        "category": "Transfer & Domain Adaptation"
       },
       "map_coords": {
         "pca": {
-          "x": 0.13058460854496956,
-          "y": 0.19108956093640947
+          "x": 0.13858138697087866,
+          "y": 0.09977322874605808
         },
         "umap": {
-          "x": 0.9206327199935913,
-          "y": 14.745418548583984
+          "x": 5.096042633056641,
+          "y": -1.5605590343475342
         }
       }
     },
@@ -1330,16 +1359,16 @@
       },
       "ai_results": {
         "summary": "NeRF-supervised deep stereo training using handheld videos as a data factory for zero-shot depth estimation.",
-        "category": "Depth Estimation"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.20849942283808154,
-          "y": -0.05490181281332477
+          "x": 0.21352571667250977,
+          "y": -0.0110367258962477
         },
         "umap": {
-          "x": 2.17716646194458,
-          "y": 14.582868576049805
+          "x": 3.9059507846832275,
+          "y": -1.5538939237594604
         }
       }
     },
@@ -1389,16 +1418,16 @@
       },
       "ai_results": {
         "summary": "MADNet: The first real-time deep stereo system for unsupervised, modular, and continuous adaptation in ever-changing environments.",
-        "category": "Depth Estimation"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.35330621653502015,
-          "y": 0.057661609877280404
+          "x": 0.34925347741803175,
+          "y": 0.08645436165392364
         },
         "umap": {
-          "x": 1.6868175268173218,
-          "y": 14.508119583129883
+          "x": 4.095855236053467,
+          "y": -2.5647237300872803
         }
       }
     },
@@ -1452,16 +1481,45 @@
       },
       "ai_results": {
         "summary": "TouchSDF: Reconstructing continuous 3D shapes from high-resolution tactile sensing via implicit neural representations.",
-        "category": "3D Reconstruction"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.06434209709076018,
-          "y": -0.2221656944408109
+          "x": 0.07981576866704602,
+          "y": -0.14323369865498445
         },
         "umap": {
-          "x": 3.5933892726898193,
-          "y": 15.892048835754395
+          "x": 2.0603060722351074,
+          "y": -0.49761390686035156
+        }
+      }
+    },
+    {
+      "title": "PREP: Predictive Polymorphic Memory for Long-form Egocentric Videos",
+      "authors": "Lorenzo Venturoli, Nikola Popovic, Alessio Tonioni, Yongqin Xian, Luc Van Gool, Federico Tombari, Danda Pani Paudel",
+      "collection": "publications",
+      "permalink": "/publication/prep-predictive-polymorphic-memory-for-long-form-egocentric-videos",
+      "excerpt": "Long-form memory is crucial for egocentric video understanding and its applications in augmented reality and robotics, since questions often hinge on ...",
+      "date": "2026-12-22",
+      "venue": "ArXiv",
+      "paperurl": "https://arxiv.org/pdf/2611.37686.pdf",
+      "citation": "Lorenzo Venturoli, Nikola Popovic, **Alessio Tonioni**, Yongqin Xian, Luc Van Gool, Federico Tombari, Danda Pani Paudel. \"PREP: Predictive Polymorphic Memory for Long-form Egocentric Videos.\" ArXiv, 2026.",
+      "pubtype": "review",
+      "local_file": "_publications/2026-prep-predictive-polymorphic-memory-for-long-form-egocentric-videos.md",
+      "abstract": "Long-form memory is crucial for egocentric video understanding and its applications in augmented reality and robotics, since questions often hinge on what happened, who was involved, when, and where, minutes or hours earlier. However, existing memory methods are too specialized. Episodic methods lose visual and spatial detail, while spatial methods ignore events and time. None holistically outperforms a general-purpose vision-language model (VLM), and most cannot process streaming video or require hundreds of megabytes per hour. We propose PREP, a streaming memory framework with two branches. The polymorphic branch organizes memory as an evolving tree of concepts, from one-time events to abstract routines. The predictive branch poses challenges about incoming frames, answers them from memory, and forwards the results to the polymorphic branch, which incorporates missing information or reinforces existing knowledge. Built entirely from training-free VLM agents, PREP achieves state-of-the-art results on five episodic and spatial egocentric benchmarks, runs on streaming video in real time, and uses under 1MB/hour of storage. Our analysis shows that PREP retrieves correct evidence more often than competing methods, while nodes summarizing recurring patterns improve accuracy and efficiency. Project page: http://prep.insait.ai.",
+      "pdf_path": "_pdf_cache/prep-predictive-polymorphic-memory-for-long-form-egocentric-videos.pdf",
+      "ai_results": {
+        "summary": "PREP enables real-time, ultra-compact memory for long-form egocentric videos via predictive filtering and emergent concept hierarchies.",
+        "category": "Video Understanding"
+      },
+      "map_coords": {
+        "pca": {
+          "x": -0.07478044207917346,
+          "y": 0.19432776108276767
+        },
+        "umap": {
+          "x": 6.872871398925781,
+          "y": -0.1330222487449646
         }
       }
     },
@@ -1515,16 +1573,16 @@
       },
       "ai_results": {
         "summary": "MOSAIC-GS achieves fast, high-fidelity monocular dynamic scene reconstruction through advanced initialization and efficient motion encoding.",
-        "category": "3D Reconstruction"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.07421356199508218,
-          "y": -0.18302192079472787
+          "x": 0.08428872026238046,
+          "y": -0.11327140406868855
         },
         "umap": {
-          "x": 4.160537242889404,
-          "y": 15.011034965515137
+          "x": 2.2890496253967285,
+          "y": -0.8796710968017578
         }
       }
     },
@@ -1561,16 +1619,16 @@
       },
       "ai_results": {
         "summary": "A GAN-powered hierarchical embedding framework to recognize grocery products by bridging the gap between studio and in-store images.",
-        "category": "Object Recognition"
+        "category": "Visual Recognition"
       },
       "map_coords": {
         "pca": {
-          "x": 0.07123769679105212,
-          "y": -0.00848169909154269
+          "x": 0.08321720532360634,
+          "y": -0.02668858321876799
         },
         "umap": {
-          "x": 1.5370559692382812,
-          "y": 15.486038208007812
+          "x": 4.625158786773682,
+          "y": -0.5513185858726501
         }
       }
     },
@@ -1624,12 +1682,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.1476175912395406,
-          "y": -0.054050172027855614
+          "x": -0.12507285338981908,
+          "y": -0.1306129884176128
         },
         "umap": {
-          "x": 3.4515388011932373,
-          "y": 18.383010864257812
+          "x": 3.996051549911499,
+          "y": 1.431107997894287
         }
       }
     },
@@ -1683,12 +1741,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.2327346000360167,
-          "y": -0.10650017801935945
+          "x": -0.19918458653808638,
+          "y": -0.2074821050143077
         },
         "umap": {
-          "x": 2.6459693908691406,
-          "y": 18.496307373046875
+          "x": 4.566103458404541,
+          "y": 1.7769207954406738
         }
       }
     },
@@ -1738,16 +1796,16 @@
       },
       "ai_results": {
         "summary": "Reconstruct detailed 3D shapes from sparse views by aligning relative poses and refining occupancy grids without needing canonical priors.",
-        "category": "3D Reconstruction"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.1317616843190304,
-          "y": -0.19894684831511156
+          "x": 0.15004556168718683,
+          "y": -0.13589275105977772
         },
         "umap": {
-          "x": 3.7951130867004395,
-          "y": 14.9464693069458
+          "x": 2.700655698776245,
+          "y": -0.7518770098686218
         }
       }
     },
@@ -1797,12 +1855,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.23594080602777406,
-          "y": -0.08661796420665133
+          "x": -0.2080360050579568,
+          "y": -0.16685468593019248
         },
         "umap": {
-          "x": 2.7870776653289795,
-          "y": 17.9354190826416
+          "x": 4.0924763679504395,
+          "y": 2.0386159420013428
         }
       }
     },
@@ -1855,16 +1913,16 @@
       },
       "ai_results": {
         "summary": "A meta-learning framework enabling deep stereo models to continuously and unsupervisedly adapt to new target domains during online inference.",
-        "category": "Depth Estimation"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.3228681186004113,
-          "y": 0.13612943799544283
+          "x": 0.31846290876257266,
+          "y": 0.1293268178741762
         },
         "umap": {
-          "x": 1.2188160419464111,
-          "y": 13.975375175476074
+          "x": 4.622389793395996,
+          "y": -2.38250732421875
         }
       }
     },
@@ -1902,16 +1960,16 @@
       },
       "ai_results": {
         "summary": "Using sub-graph isomorphism to match store shelves with planograms for automated, high-accuracy product recognition and layout verification.",
-        "category": "Object Recognition"
+        "category": "Visual Recognition"
       },
       "map_coords": {
         "pca": {
-          "x": 0.05747601015576099,
-          "y": -0.0004267953272130922
+          "x": 0.060634653537354644,
+          "y": 0.020327286965107272
         },
         "umap": {
-          "x": 2.377068042755127,
-          "y": 15.171523094177246
+          "x": 3.911396026611328,
+          "y": -0.9916040301322937
         }
       }
     },
@@ -1973,12 +2031,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.19281642949579114,
-          "y": -0.01471300391335293
+          "x": -0.17523291836887606,
+          "y": -0.08180514067503512
         },
         "umap": {
-          "x": 2.0115482807159424,
-          "y": 18.475461959838867
+          "x": 4.7617998123168945,
+          "y": 2.266868829727173
         }
       }
     },
@@ -2031,16 +2089,16 @@
       },
       "ai_results": {
         "summary": "ARS leverages robots and augmented reality to automate large-scale image labeling with 450x speed gains over manual methods.",
-        "category": "Object Recognition"
+        "category": "Visual Recognition"
       },
       "map_coords": {
         "pca": {
-          "x": 0.024923738874489034,
-          "y": -0.002226462723649521
+          "x": 0.02826312421354156,
+          "y": 0.009546158966540626
         },
         "umap": {
-          "x": 2.9094040393829346,
-          "y": 15.12803840637207
+          "x": 3.5344371795654297,
+          "y": -0.8565992116928101
         }
       }
     },
@@ -2218,12 +2276,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.21513066689832444,
-          "y": 0.24606239988114675
+          "x": -0.22414889228846369,
+          "y": 0.1692116962599124
         },
         "umap": {
-          "x": 0.41818326711654663,
-          "y": 17.336214065551758
+          "x": 5.955912113189697,
+          "y": 1.2805347442626953
         }
       }
     },
@@ -2285,12 +2343,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.12192725965945735,
-          "y": -0.23384951942932405
+          "x": -0.09065020761782505,
+          "y": -0.2391821101151587
         },
         "umap": {
-          "x": 3.74322247505188,
-          "y": 16.946369171142578
+          "x": 2.783130645751953,
+          "y": 0.9864503741264343
         }
       }
     },
@@ -2340,12 +2398,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.0199151387004182,
-          "y": -0.23599021574899176
+          "x": 0.0076331115659305305,
+          "y": -0.23403469323187934
         },
         "umap": {
-          "x": 3.138651132583618,
-          "y": 16.680736541748047
+          "x": 3.0923054218292236,
+          "y": 0.5385808348655701
         }
       }
     },
@@ -2407,12 +2465,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.21908148143415654,
-          "y": -0.13220243888784203
+          "x": -0.18665500253794787,
+          "y": -0.21742509965539725
         },
         "umap": {
-          "x": 3.198298931121826,
-          "y": 18.512887954711914
+          "x": 4.359067916870117,
+          "y": 1.2374153137207031
         }
       }
     },
@@ -2466,12 +2524,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.1972937184807633,
-          "y": 0.2319943351683788
+          "x": -0.24247188431581035,
+          "y": 0.3064770028963834
         },
         "umap": {
-          "x": -0.005454594269394875,
-          "y": 18.58221435546875
+          "x": 7.190676689147949,
+          "y": 0.46043869853019714
         }
       }
     },
@@ -2525,12 +2583,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.12270772192713544,
-          "y": 0.1406938962390685
+          "x": -0.13050092548135211,
+          "y": 0.1094021184251898
         },
         "umap": {
-          "x": 0.7017273902893066,
-          "y": 17.74522590637207
+          "x": 6.469277381896973,
+          "y": 1.650770902633667
         }
       }
     },
@@ -2579,16 +2637,16 @@
       },
       "ai_results": {
         "summary": "Self-supervised training of stereo confidence measures using hand-crafted cues to eliminate the need for ground-truth labels.",
-        "category": "Depth Estimation"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.31415523731809947,
-          "y": 0.04616775651940012
+          "x": 0.31148929163772027,
+          "y": 0.07054899083575475
         },
         "umap": {
-          "x": 2.0934152603149414,
-          "y": 14.121809005737305
+          "x": 3.498220205307007,
+          "y": -1.9641107320785522
         }
       }
     },
@@ -2642,12 +2700,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.22174634955907954,
-          "y": 0.13054352272164158
+          "x": -0.23629011402085226,
+          "y": 0.12677738541303715
         },
         "umap": {
-          "x": 0.5891969203948975,
-          "y": 18.62947654724121
+          "x": 6.438633441925049,
+          "y": 0.48177334666252136
         }
       }
     },
@@ -2693,12 +2751,12 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.06143405968542149,
-          "y": -0.12392488856064306
+          "x": -0.02829191738897684,
+          "y": -0.20356336566597524
         },
         "umap": {
-          "x": 3.309591054916382,
-          "y": 17.56664276123047
+          "x": 3.9756503105163574,
+          "y": 0.835391104221344
         }
       }
     },
@@ -2760,12 +2818,41 @@
       },
       "map_coords": {
         "pca": {
-          "x": -0.12991705614684876,
-          "y": -0.13372255674388558
+          "x": -0.0947941763729716,
+          "y": -0.22054646615846438
         },
         "umap": {
-          "x": 3.522822141647339,
-          "y": 17.962682723999023
+          "x": 3.8004069328308105,
+          "y": 1.7037051916122437
+        }
+      }
+    },
+    {
+      "title": "EgoIDK: Benchmarking Abstention under Missing Visual Evidence in Egocentric Videos",
+      "authors": "Davide Berasi, Luca Zanella, Yongqin Xian, Alessio Tonioni, Elisa Ricci, Massimiliano Mancini",
+      "collection": "publications",
+      "permalink": "/publication/egoidk-benchmarking-abstention-under-missing-visual-evidence-in-egocentric-videos",
+      "excerpt": "Video question answering typically assumes that every question can be answered. However, egocentric videos often violate this assumption: wearable cam...",
+      "date": "2026-12-22",
+      "venue": "ArXiv",
+      "paperurl": "https://arxiv.org/pdf/2612.11598.pdf",
+      "citation": "Davide Berasi, Luca Zanella, Yongqin Xian, **Alessio Tonioni**, Elisa Ricci, Massimiliano Mancini. \"EgoIDK: Benchmarking Abstention under Missing Visual Evidence in Egocentric Videos.\" ArXiv, 2026.",
+      "pubtype": "review",
+      "local_file": "_publications/2026-egoidk-benchmarking-abstention-under-missing-visual-evidence-in-egocentric-videos.md",
+      "abstract": "Video question answering typically assumes that every question can be answered. However, egocentric videos often violate this assumption: wearable cameras leave relevant details out of frame, occluded, or blurred, so a reliable assistant must abstain rather than guess. Yet existing benchmarks ignore such naturally unanswerable cases, and instead construct unanswerability through false premises or synthetic manipulations. We identify an overlooked source of naturally missing evidence in the #unsure tags that Ego4D narrators used to mark visual details they could not identify. Using this signal, we introduce EgoIDK, a benchmark of 490 videos with human-verified questions about real events, balanced between answerable and unanswerable cases, and annotated with reasons for unanswerability. Across 18 multimodal models, the best open model abstains on fewer than half of unanswerable questions, and even the strongest proprietary model answers nearly one in four. In contrast, models easily reject false premises, highlighting how existing benchmarks overestimate abstention. Neither model scale, reasoning, nor larger input budget closes the gap, leaving abstention under missing visual evidence an open challenge. The benchmark and code are public.",
+      "pdf_path": "_pdf_cache/egoidk-benchmarking-abstention-under-missing-visual-evidence-in-egocentric-videos.pdf",
+      "ai_results": {
+        "summary": "EgoIDK benchmarks whether multimodal models can say \"I don't know\" when visual evidence is naturally missing in egocentric video.",
+        "category": "Vision-Language Models"
+      },
+      "map_coords": {
+        "pca": {
+          "x": -0.15888920063712184,
+          "y": 0.3097079793193793
+        },
+        "umap": {
+          "x": 7.592842102050781,
+          "y": 0.21139942109584808
         }
       }
     },
@@ -2827,16 +2914,16 @@
       },
       "ai_results": {
         "summary": "High-accuracy real-time dense depth on a 5W power budget: a novel SGM-ELAS hybrid approach for FPGA-CPU SoCs.",
-        "category": "Depth Estimation"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.19913106877465056,
-          "y": -0.019770385586048714
+          "x": 0.19380382600490087,
+          "y": 0.04521796588672976
         },
         "umap": {
-          "x": 2.7094013690948486,
-          "y": 13.734562873840332
+          "x": 2.946481227874756,
+          "y": -1.9903841018676758
         }
       }
     },
@@ -2878,16 +2965,16 @@
       },
       "ai_results": {
         "summary": "LegoFormer builds 3D models block-by-block using transformers and low-rank decomposition for efficient multi-view reconstruction.",
-        "category": "3D Reconstruction"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": -0.04350824872250942,
-          "y": -0.14763130902739074
+          "x": -0.027475411618714172,
+          "y": -0.11510391592974402
         },
         "umap": {
-          "x": 4.043963432312012,
-          "y": 15.838919639587402
+          "x": 2.514725923538208,
+          "y": -0.05835602432489395
         }
       }
     },
@@ -2933,16 +3020,16 @@
       },
       "ai_results": {
         "summary": "Adapt deep stereo models to any environment without ground truth using confidence-guided pseudo-labels from traditional algorithms.",
-        "category": "Depth Estimation"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.37329706359031545,
-          "y": 0.10709368401301061
+          "x": 0.37014972714627875,
+          "y": 0.11435795455361292
         },
         "umap": {
-          "x": 1.7087364196777344,
-          "y": 13.513045310974121
+          "x": 3.432206869125366,
+          "y": -2.5526251792907715
         }
       }
     },
@@ -3004,16 +3091,16 @@
       },
       "ai_results": {
         "summary": "Tactile-Informed 3DGS blends touch and vision to master reflective surface reconstruction with minimal camera views.",
-        "category": "3D Reconstruction"
+        "category": "3D Vision & Geometry"
       },
       "map_coords": {
         "pca": {
-          "x": 0.07817299780043702,
-          "y": -0.19248800510291889
+          "x": 0.09206404999097563,
+          "y": -0.1148771189726333
         },
         "umap": {
-          "x": 3.4866650104522705,
-          "y": 15.325122833251953
+          "x": 2.0280468463897705,
+          "y": -1.0711137056350708
         }
       }
     }
@@ -3068,5 +3155,5 @@
       "count": 318
     }
   },
-  "last_updated": "2026-10-15 23:09:43"
+  "last_updated": "2026-12-22 09:32:54"
 }

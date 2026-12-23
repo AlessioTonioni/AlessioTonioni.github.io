@@ -85,36 +85,65 @@ def download_pdf(title, url):
     
     return None
 
-def s2_request(endpoint, params=None):
-    """Helper for Semantic Scholar API requests with rate limiting."""
+class S2RateLimitError(Exception):
+    """Raised when Semantic Scholar rate-limits or transiently fails a request."""
+    pass
+
+def s2_request(endpoint, params=None, max_retries=2):
+    """Helper for Semantic Scholar API requests with bounded retry/backoff."""
     headers = {}
     if S2_API_KEY:
         headers["x-api-key"] = S2_API_KEY
     
     url = f"{S2_API_URL}/{endpoint}"
-    try:
-        if not S2_API_KEY:
-            time.sleep(1.1)
-            
-        response = requests.get(url, params=params, headers=headers, timeout=30)
-        if response.status_code == 200:
-            return response.json()
-        elif response.status_code == 429:
-            print("  ⚠ Rate limited by Semantic Scholar. Waiting 15s...")
-            time.sleep(15)
-            return s2_request(endpoint, params)
-        else:
-            print(f"  ⚠ S2 API Error {response.status_code}")
-    except Exception as e:
-        print(f"  ⚠ S2 Request failed: {e}")
+    for attempt in range(max_retries + 1):
+        try:
+            if not S2_API_KEY:
+                time.sleep(1.1)
+                
+            response = requests.get(url, params=params, headers=headers, timeout=30)
+            if response.status_code == 200:
+                return response.json()
+            elif response.status_code == 404:
+                return None
+            elif response.status_code == 429:
+                if attempt < max_retries:
+                    retry_after = response.headers.get("Retry-After")
+                    try:
+                        wait_time = min(int(retry_after), 30)
+                    except (TypeError, ValueError):
+                        wait_time = min(5 * (2 ** attempt), 30)
+                    print(f"  ⚠ Rate limited by Semantic Scholar. Waiting {wait_time}s (retry {attempt + 1}/{max_retries})...")
+                    time.sleep(wait_time)
+                    continue
+                raise S2RateLimitError("Semantic Scholar rate limit (429) exceeded")
+            else:
+                print(f"  ⚠ S2 API Error {response.status_code}")
+                raise S2RateLimitError(f"Semantic Scholar HTTP {response.status_code}")
+        except S2RateLimitError:
+            raise
+        except Exception as e:
+            print(f"  ⚠ S2 Request failed: {e}")
+            if attempt < max_retries:
+                time.sleep(2)
+                continue
+            raise S2RateLimitError(f"Semantic Scholar request failed: {e}")
     return None
 
-def find_s2_paper(title):
-    """Match a publication title to a Semantic Scholar ID."""
+def find_s2_paper(title, paper_url=None):
+    """Match a publication to a Semantic Scholar ID, preferring arXiv ID when available."""
+    fields = "paperId,title,authors,year,referenceCount,citationCount"
+    if isinstance(paper_url, str):
+        arxiv_match = re.search(r'arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})', paper_url, re.IGNORECASE)
+        if arxiv_match:
+            arxiv_id = arxiv_match.group(1)
+            data = s2_request(f"paper/ARXIV:{arxiv_id}", {"fields": fields})
+            if data and data.get("paperId"):
+                return data
     params = {
         "query": title, 
         "limit": 1, 
-        "fields": "paperId,title,authors,year,referenceCount,citationCount"
+        "fields": fields
     }
     data = s2_request("paper/search", params)
     if data and data.get("data"):
@@ -359,6 +388,7 @@ def main():
         print("⚠ GEMINI_API_KEY not set. Skipping AI enrichment.\n")
     
     all_references = []
+    s2_unavailable = False
     
     print("Step 2: Processing publications...\n")
     for i, pub in enumerate(local_pubs, 1):
@@ -375,17 +405,24 @@ def main():
         
         # Phase 2: S2 Matching & References
         if title not in s2_cache:
-            s2_paper = find_s2_paper(title)
-            if s2_paper:
-                p_id = s2_paper['paperId']
-                refs = fetch_paper_references(p_id)
-                s2_cache[title] = {
-                    "s2_id": p_id,
-                    "references": refs,
-                    "metadata": s2_paper
-                }
+            if s2_unavailable:
+                print(f'  ⚠ Skipping S2 lookup for "{title[:50]}" (rate-limited earlier; will retry next run)')
             else:
-                s2_cache[title] = None
+                try:
+                    s2_paper = find_s2_paper(title, paper_url=url)
+                    if s2_paper:
+                        p_id = s2_paper['paperId']
+                        refs = fetch_paper_references(p_id)
+                        s2_cache[title] = {
+                            "s2_id": p_id,
+                            "references": refs,
+                            "metadata": s2_paper
+                        }
+                    else:
+                        s2_cache[title] = None
+                except S2RateLimitError as e:
+                    print(f'  ⚠ Semantic Scholar rate-limited; skipping S2 stats for "{title[:50]}" (not cached, will retry next run): {e}')
+                    s2_unavailable = True
         
         if s2_cache.get(title):
             all_references.extend(s2_cache[title]["references"])

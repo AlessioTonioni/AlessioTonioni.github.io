@@ -1,3 +1,22 @@
+- date: 2026-12-22
+  content: 'Stop feeding your video LMM 50 identical frames: Luca made [CodecSelect](/publication/codec-guided-selection-cheaply-removes-redundant-frames-for-video-lmms)
+    to lazily drop redundancy right at the decoder, slashing latency by 36% without
+    hurting accuracy.'
+  highlight: false
+  ai_generated: true
+- date: 2026-12-22
+  content: "Turns out you don't need gigabytes to remember where you left your keys\
+    \ hours ago\u2014Lorenzo's new [PREP](/publication/prep-predictive-polymorphic-memory-for-long-form-egocentric-videos)\
+    \ gives streaming video an evolving memory tree using under 1MB/hour, putting\
+    \ our own recall to shame."
+  highlight: false
+  ai_generated: true
+- date: 2026-12-22
+  content: 'Turns out video models would rather hallucinate than admit they can''t
+    see: Davide''s new benchmark [EgoIDK](/publication/egoidk-benchmarking-abstention-under-missing-visual-evidence-in-egocentric-videos)
+    tests whether AI can finally learn to say "I don''t know" when things get blurry.'
+  highlight: false
+  ai_generated: true
 - date: 2026-10-15
   content: Turns out MLLMs get pretty dizzy watching first-person surgery and extreme
     sports, so at the EgoVis workshop we organized at CVPR, Yuqian and the team ran

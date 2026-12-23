@@ -3,11 +3,14 @@ import datetime
 from scholarly import scholarly
 import yaml
 import re
+import requests
+import xml.etree.ElementTree as ET
 
 # Configuration
 SCHOLAR_ID = "ry_BLFUAAAAJ"  # Alessio Tonioni
 OUTPUT_DIR = "_publications"
 IMAGE_DIR = "assets/images/papers"
+_scholar_fill_blocked = False
 
 def normalize_text(text):
     """Normalize text for comparison: lowercase, alphanumeric only."""
@@ -38,10 +41,11 @@ def format_authors(author_str):
         return ", ".join(formatted)
     return ", ".join(formatted)
 
-def is_noise(title, venue):
+def is_noise(title, venue, citation=""):
     """Checks if the entry is research noise (supplements, reviews, patents)."""
     t = title.lower()
     v = venue.lower() if venue else ""
+    c = citation.lower() if citation else ""
     
     noise_keywords = [
         'supplementary', 'material', 'reviewer', 'erratum', 
@@ -49,7 +53,7 @@ def is_noise(title, venue):
     ]
     
     for kw in noise_keywords:
-        if kw in t or kw in v:
+        if kw in t or kw in v or kw in c:
             return True
     return False
 
@@ -57,6 +61,98 @@ def is_noise_url(url):
     """Checks if the publication URL points to a patent or defensive disclosure."""
     noise_domains = ['patents.google.com', 'tdcommons.org']
     return any(d in (url or '') for d in noise_domains)
+
+def fetch_metadata_from_arxiv(citation):
+    """Fetches publication metadata from the official arXiv API using an arXiv ID in the citation."""
+    match = re.search(r'arXiv:(\d{4}\.\d{4,5})', citation or '', re.IGNORECASE)
+    if not match:
+        return None
+    arxiv_id = match.group(1)
+    try:
+        resp = requests.get(
+            "https://export.arxiv.org/api/query",
+            params={"id_list": arxiv_id},
+            timeout=20,
+        )
+        resp.raise_for_status()
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        root = ET.fromstring(resp.text)
+        entry = root.find("a:entry", ns)
+        if entry is None:
+            return None
+        authors = [
+            a.find("a:name", ns).text.strip()
+            for a in entry.findall("a:author", ns)
+            if a.find("a:name", ns) is not None and a.find("a:name", ns).text
+        ]
+        if not authors:
+            return None
+        title_el = entry.find("a:title", ns)
+        summary_el = entry.find("a:summary", ns)
+        title = " ".join(title_el.text.split()) if title_el is not None and title_el.text else ""
+        abstract = " ".join(summary_el.text.split()) if summary_el is not None and summary_el.text else ""
+        return {
+            "title": title,
+            "author": " and ".join(authors),
+            "abstract": abstract,
+            "pub_url": f"https://arxiv.org/pdf/{arxiv_id}.pdf",
+            "venue": "Preprint",
+        }
+    except Exception as e:
+        print(f"  arXiv fallback failed for {arxiv_id}: {e}")
+        return None
+
+def fetch_metadata_from_openalex(title):
+    """Fetches publication metadata from the official OpenAlex API matching an exact normalized title."""
+    norm_target = normalize_text(title)
+    if not norm_target:
+        return None
+    try:
+        resp = requests.get(
+            "https://api.openalex.org/works",
+            params={"search": title, "per-page": 5},
+            timeout=20,
+        )
+        resp.raise_for_status()
+        results = resp.json().get("results", [])
+        for work in results:
+            work_title = work.get("title") or ""
+            if normalize_text(work_title) != norm_target:
+                continue
+            authors = [
+                (auth.get("author") or {}).get("display_name", "").strip()
+                for auth in work.get("authorships", [])
+                if (auth.get("author") or {}).get("display_name")
+            ]
+            if not authors:
+                continue
+            abstract = ""
+            inv_idx = work.get("abstract_inverted_index")
+            if isinstance(inv_idx, dict) and inv_idx:
+                positions = {}
+                for word, idxs in inv_idx.items():
+                    for idx in idxs:
+                        positions[idx] = word
+                abstract = " ".join(positions[i] for i in sorted(positions))
+            primary_loc = work.get("primary_location") or {}
+            source = primary_loc.get("source") or {}
+            venue = source.get("display_name") or ""
+            pub_url = (
+                primary_loc.get("pdf_url")
+                or primary_loc.get("landing_page_url")
+                or work.get("doi")
+                or ""
+            )
+            return {
+                "title": work_title,
+                "author": " and ".join(authors),
+                "abstract": abstract,
+                "pub_url": pub_url,
+                "venue": venue,
+            }
+    except Exception as e:
+        print(f"  OpenAlex fallback failed for '{title[:50]}': {e}")
+    return None
 
 def get_existing_titles():
     """Reads all existing publication files and returns normalized titles."""
@@ -86,13 +182,15 @@ def get_existing_titles():
 
 def create_markdown(pub, existing_titles):
     """Creates a markdown file for a publication."""
+    global _scholar_fill_blocked
     bib = pub['bib']
     title = bib.get('title', 'Untitled')
     year = bib.get('pub_year')
     venue = bib.get('venue') or bib.get('journal') or bib.get('publisher') or 'Preprint'
+    citation = bib.get('citation', '')
     
-    # Check for Noise
-    if is_noise(title, venue):
+    # Check for Noise (including citation text, which reveals US Patent App., etc.)
+    if is_noise(title, venue, citation):
         return None
 
     # Check for Year
@@ -104,20 +202,49 @@ def create_markdown(pub, existing_titles):
     if norm_title in existing_titles:
         return None
     
-    # Fetch details
-    try:
-        scholarly.fill(pub)
-    except:
-        pass
+    # Fetch details from Scholar unless detail pages already showed verification/blocking
+    if not _scholar_fill_blocked:
+        try:
+            scholarly.fill(pub)
+        except Exception as e:
+            _scholar_fill_blocked = True
+            print(f"Scholar detail page unavailable ({type(e).__name__}: {e}); switching to arXiv/OpenAlex API fallbacks for remaining entries.")
+
+    # Fall back to official APIs if author metadata is still missing
+    bib = pub['bib']
+    if not bib.get('author'):
+        fallback = fetch_metadata_from_arxiv(bib.get('citation', ''))
+        source = "arXiv"
+        if not fallback:
+            fallback = fetch_metadata_from_openalex(title)
+            source = "OpenAlex"
+        if fallback:
+            print(f"  Fetched metadata from {source} for: {title[:60]}")
+            bib['author'] = fallback['author']
+            if fallback.get('abstract'):
+                bib['abstract'] = fallback['abstract']
+            if fallback.get('pub_url'):
+                pub['pub_url'] = fallback['pub_url']
+            if fallback.get('venue') and not (bib.get('venue') or bib.get('journal') or bib.get('publisher')):
+                bib['venue'] = fallback['venue']
+            if fallback.get('title'):
+                title = fallback['title']
+                bib['title'] = title
 
     # Patents and defensive disclosures only reveal themselves through the URL,
-    # which is available after fill
+    # which is available after fill or fallback
     if is_noise_url(pub.get('pub_url', '')):
         print(f"Skipping patent/disclosure: {title[:60]}")
         return None
 
+    # Never write an empty stub with no authors
+    if not bib.get('author'):
+        print(f'Skipping "{title}": could not fetch metadata (Scholar detail page gated and no arXiv/OpenAlex match — likely a patent, disclosure, or non-paper entry).')
+        return None
+
     # Re-extract with filled data
     bib = pub['bib']
+    venue = bib.get('venue') or bib.get('journal') or bib.get('publisher') or 'Preprint'
     abstract = bib.get('abstract', 'Abstract not available.')
     formatted_authors = format_authors(bib.get('author', ''))
     
@@ -240,12 +367,12 @@ def create_news(title, clean_title, author_str, abstract=""):
     news_file = "_data/news.yml"
     import random
     
-    authors = author_str.split(' and ')
+    authors = [a.strip() for a in (author_str or '').split(' and ') if a.strip()]
     if authors:
-        # Extract first name only
         a = authors[0].split(',')
         full_name = a[1].strip() if len(a) > 1 else a[0].strip()
-        first_name = full_name.split()[0]
+        parts = full_name.split()
+        first_name = parts[0] if parts else "the team"
     else:
         first_name = "the team"
     
@@ -313,9 +440,12 @@ def main():
             if i % 5 == 0:
                 print(f"Processing publication {i+1}/{len(publications)}: {title[:50]}...")
             
-            res = create_markdown(pub, existing_titles)
-            if res:
-                updates.append(res)
+            try:
+                res = create_markdown(pub, existing_titles)
+                if res:
+                    updates.append(res)
+            except Exception as pub_err:
+                print(f"  Error processing publication '{title[:60]}': {pub_err}")
             
         if updates:
             print(f"Update finished. Processed {len(updates)} new entries.")
